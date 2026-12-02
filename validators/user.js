@@ -1,8 +1,9 @@
 import { body } from "express-validator";
 import User from "../models/user";
 import { ValidationError } from "../errors/validation";
+import { Validate } from "./validate";
 
-const createUserValidator = [
+export const createUserValidator = [
 
   body('name')
 
@@ -50,11 +51,12 @@ const createUserValidator = [
       }
       return true;
     })
+    ,Validate
 
 ]
 
 
-const updateUserValidator = [
+ export const updateUserValidator = [
 
   body('name')
 
@@ -102,5 +104,7 @@ const updateUserValidator = [
       }
       return true;
     })
+    ,Validate
 
 ]
+
