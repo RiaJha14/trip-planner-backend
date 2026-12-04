@@ -33,7 +33,7 @@ export const getByEmail = async (email) => {
 }
 
 
-export const getById = async () => {
+export const getById = async (id) => {
 
   const result = await User.findById(id, { password: 0 });
   if (!result) {
