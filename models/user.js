@@ -41,7 +41,7 @@ const userSchema = new mongoose.Schema(
 
 
 );
-UserSchema.pre("save", async function () {
+userSchema.pre("save", async function () {
 
   if (this.isModified("password")) {
     this.password = await hash(this.password, 10);

@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { createUserValidator, updateUserValidator } from "../validators/user";
-import { create, deleteById, getAll, getById, updateById } from "../services/user";
+import { createUserValidator, updateUserValidator } from "../validators/user.js";
+import { create, deleteById, getAll, getById, updateById } from "../services/user.js";
 
 export const USER_ROUTER = Router();
 

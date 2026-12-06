@@ -1,7 +1,7 @@
 import { body } from "express-validator";
-import User from "../models/user";
-import { ValidationError } from "../errors/validation";
-import { Validate } from "./validate";
+import User from "../models/user.js";
+import { ValidationError } from "../errors/validation.js";
+import { Validate } from "./validate.js";
 
 export const createUserValidator = [
 
@@ -80,8 +80,7 @@ export const createUserValidator = [
   body('password')
 
     .optional()
-    .notEmpty()
-    .withMessage('Fill Password')
+    
     .isLength({ min: 8 })
     .withMessage('Password must be at least 8 characters'),
 
@@ -90,7 +89,7 @@ export const createUserValidator = [
   body('email')
 
     .optional()
-    .withMessage('email is required')
+    
     .isEmail()
     .withMessage('Email must be a valid email address')
 
