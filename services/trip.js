@@ -3,17 +3,21 @@ import { NotFoundError } from "../errors/notFound";
 import Trip from "../models/trip";
 
 
-export const create = async (data)=>{
-  const  result = await Trip.create(data);
+export const create = async (data) => {
+  const result = await Trip.create(data);
   return result;
 }
 
 
 
 
-export const getAll = async () => {
+export const getAll = async (userId) => {
 
-  const result = await Trip.find({});
+  const result = await Trip.find(
+
+    { $or: [{ user: userId }, { collaborators: userId }] }
+
+  );
 
   return result;
 
@@ -23,7 +27,11 @@ export const getAll = async () => {
 
 export const getById = async (id) => {
 
-  const result = await Trip.findById(id);
+  const result = await Trip.findOne(
+
+    { _id: id },
+    { $or: [{ user: userId }, { collaborators: userId }] }
+  );
 
   if (!result) {
     throw new NotFoundError("Trip not found");
@@ -40,24 +48,36 @@ export const getById = async (id) => {
 
 export const updateById = async (id, data) => {
 
-  const result = await Trip.findByIdAndUpdate(id, data, {
+  const result = await Trip.findOneAndUpdate(
 
-    returnDocument: "after"
+    { _id: id, user: userId },
+    data,
 
-  });
+
+  );
 
   if (!result) {
-    throw new NotFoundError("Trip not found while updating");
+    throw new NotFoundError("Trip not found");
   }
 
   return result;
 
-}
+};
 
 
-export const deleteById = async (id) => {
 
-  const result = await Trip.findByIdAndDelete(id);
+export const deleteById = async (id, userId) => {
+
+  const result = await Trip.findOneAndDelete(
+
+
+
+    { _id: id, user: userId }
+
+
+
+
+  );
 
   if (!result) {
     throw new NotFoundError("Trip not found while deleting");
@@ -66,3 +86,19 @@ export const deleteById = async (id) => {
   return result;
 
 }
+
+
+
+export const calculateBudget = async (trip) => {
+  const result = await Trip.find({ user: userId });
+  let total = 0;
+  let spent = 0;
+
+  result.forEach((trip) => {
+    total = total + trip.budget.total;
+    spent = spent + trip.budget.spent;
+
+  })
+}
+return { total, spent };
+

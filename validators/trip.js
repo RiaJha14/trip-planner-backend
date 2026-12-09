@@ -62,18 +62,24 @@ export const createTripValidator = [
     .withMessage("Budget total cannot be empty")
     .isNumeric()
     .withMessage("Budget total must be a number")
-    .custom(),
+    .custom((value) => {
+      if (value < 0) {
+        throw new ValidationError("total budget must be greater than zero");
+      }
+      return true;
+    }),
 
-body('budget.spent')
-.optional()
-.isNumeric()
-.withMessage("Total spend must be numeric"),
+
+  body('budget.spent')
+    .optional()
+    .isNumeric()
+    .withMessage("Total spend must be numeric"),
 
 
-body('budget.expenses')
-.optional()
-.isArray()
-.withMessage("Budget expenses must be an array")
+  body('budget.expenses')
+    .optional()
+    .isArray()
+    .withMessage("Budget expenses must be an array")
 
 
 
@@ -110,13 +116,13 @@ export const updateTripValidator = [
 
 
   body('startDate')
-      .optional()
+    .optional()
     .isISO8601()
     .withMessage('Start date must be a valid date'),
 
 
   body('endDate')
-     .optional()
+    .optional()
     .isISO8601()
     .withMessage('End date must be a valid date')
 
@@ -134,28 +140,33 @@ export const updateTripValidator = [
 
   body('destinations')
 
-       .optional()
+    .optional()
     .isArray({ min: 1 })
     .withMessage("Must be an array with at least one item"),
 
 
 
   body("budget.total")
-       .optional()
+    .optional()
     .isNumeric()
     .withMessage("Budget total must be a number")
-    .custom(),
+    .custom((value) => {
+      if (value < 0) {
+        throw new ValidationError("total budget must be greater than zero");
+      }
+      return true;
+    }),
 
-body('budget.spent')
-.optional()
-.isNumeric()
-.withMessage("Total spend must be numeric"),
+  body('budget.spent')
+    .optional()
+    .isNumeric()
+    .withMessage("Total spend must be numeric"),
 
 
-body('budget.expenses')
-.optional()
-.isArray()
-.withMessage("Budget expenses must be an array")
+  body('budget.expenses')
+    .optional()
+    .isArray()
+    .withMessage("Budget expenses must be an array")
 
 
 
