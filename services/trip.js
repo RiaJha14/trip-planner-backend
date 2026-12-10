@@ -25,7 +25,7 @@ export const getAll = async (userId) => {
 
 
 
-export const getById = async (id) => {
+export const getById = async (id,userId) => {
 
   const result = await Trip.findOne(
 
@@ -46,7 +46,7 @@ export const getById = async (id) => {
 
 
 
-export const updateById = async (id, data) => {
+export const updateById = async (id, data,userId) => {
 
   const result = await Trip.findOneAndUpdate(
 
