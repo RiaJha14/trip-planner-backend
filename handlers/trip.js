@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { calculateBudget, create, deleteById, getAll, getById, updateById } from "../services/trip";
-import { createTripValidator, updateTripValidator } from "../validators/trip";
+import { calculateBudget, create, deleteById, getAll, getById, updateById } from "../services/trip.js";
+import { createTripValidator, updateTripValidator } from "../validators/trip.js";
 
 export const TRIP_ROUTER = Router();
 
